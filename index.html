@@ -1,0 +1,796 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Online Resume - Chulalak Sam-ang-in">
+<title>Chulalak Sam-ang-in | Online Resume</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink:#172033;
+  --muted:#64748b;
+  --accent:#2563eb;
+  --accent2:#0f766e;
+  --paper:#ffffff;
+  --bg:#eef2f7;
+  --line:#e2e8f0;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Inter,"IBM Plex Sans Thai",sans-serif;
+  line-height:1.65;
+}
+
+body[lang="th"] {
+  font-family:"IBM Plex Sans Thai",Inter,sans-serif;
+}
+
+a {
+  color:var(--accent);
+  text-decoration:none;
+}
+
+a:hover {
+  text-decoration:underline;
+}
+
+/* LANGUAGE BUTTON */
+
+.topbar {
+  max-width:1120px;
+  margin:24px auto 14px;
+  padding:0 22px;
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+}
+
+.lang-btn {
+  border:1px solid #cbd5e1;
+  background:#fff;
+  color:#334155;
+  border-radius:999px;
+  padding:9px 17px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.lang-btn.active {
+  background:var(--ink);
+  color:white;
+  border-color:var(--ink);
+}
+
+/* MAIN CONTAINER */
+
+.resume {
+  max-width:1120px;
+  margin:0 auto 40px;
+  background:var(--paper);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 18px 55px rgba(15,23,42,.09);
+}
+
+/* HEADER */
+
+.hero {
+  padding:46px 54px;
+  color:#fff;
+  background:linear-gradient(
+    120deg,
+    #172033,
+    #243b63 65%,
+    #1d5570
+  );
+  display:flex;
+  align-items:center;
+  gap:28px;
+}
+
+/* PROFILE IMAGE */
+
+.profile {
+  width:142px;
+  height:142px;
+  flex:0 0 142px;
+  border-radius:50%;
+  border:4px solid rgba(255,255,255,.85);
+  object-fit:cover;
+  object-position:center 30%;
+  background:#dbeafe;
+}
+
+.avatar-fallback {
+  display:none;
+  align-items:center;
+  justify-content:center;
+  color:#1e3a8a;
+  font-size:38px;
+  font-weight:800;
+}
+
+.hero h1 {
+  margin:0 0 5px;
+  font-size:clamp(27px,4vw,39px);
+  letter-spacing:-.7px;
+  line-height:1.2;
+}
+
+.hero .role {
+  margin:0 0 15px;
+  color:#dbeafe;
+  font-size:16px;
+}
+
+.contact {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 18px;
+  color:#e2e8f0;
+  font-size:13px;
+}
+
+.contact a {
+  color:#fff;
+}
+
+/* CONTENT */
+
+.content {
+  display:grid;
+  grid-template-columns:.88fr 1.45fr;
+}
+
+aside {
+  background:#f8fafc;
+  padding:34px 32px 42px 42px;
+  border-right:1px solid var(--line);
+}
+
+main {
+  padding:34px 48px 48px;
+}
+
+section {
+  margin:0 0 30px;
+}
+
+h2 {
+  margin:0 0 15px;
+  font-size:16px;
+  text-transform:uppercase;
+  letter-spacing:1.2px;
+  color:#1e40af;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+h2:after {
+  content:"";
+  height:1px;
+  background:#cbd5e1;
+  flex:1;
+}
+
+h3 {
+  margin:0 0 5px;
+  font-size:16px;
+  line-height:1.45;
+}
+
+p {
+  margin:5px 0 9px;
+}
+
+.muted {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.school {
+  margin-bottom:12px;
+}
+
+.skill-group {
+  margin:0 0 14px;
+}
+
+.skill-group strong {
+  display:block;
+  font-size:13px;
+  margin-bottom:3px;
+}
+
+.skill-group p {
+  color:#475569;
+  font-size:13px;
+  margin:0;
+}
+
+.project {
+  margin-bottom:25px;
+}
+
+.project .tech {
+  color:var(--accent2);
+  font-size:12px;
+  font-weight:600;
+  margin:5px 0 8px;
+}
+
+ul {
+  margin:7px 0 0;
+  padding-left:19px;
+}
+
+li {
+  margin:5px 0;
+  font-size:13px;
+  color:#475569;
+}
+
+.objective {
+  color:#475569;
+  font-size:14px;
+}
+
+.availability {
+  margin-top:12px;
+  padding:11px 13px;
+  background:#eff6ff;
+  border-left:3px solid var(--accent);
+  border-radius:6px;
+  font-size:13px;
+}
+
+.footer {
+  padding:16px;
+  text-align:center;
+  color:#94a3b8;
+  font-size:11px;
+  border-top:1px solid var(--line);
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:760px) {
+  .topbar {
+    margin-top:14px;
+  }
+
+  .resume {
+    margin:0 10px 22px;
+    border-radius:12px;
+  }
+
+  .hero {
+    padding:30px 23px;
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .profile {
+    width:118px;
+    height:118px;
+    flex-basis:118px;
+  }
+
+  .contact {
+    justify-content:center;
+  }
+
+  .content {
+    grid-template-columns:1fr;
+  }
+
+  aside, main {
+    padding:28px 25px;
+  }
+
+  aside {
+    border-right:0;
+    border-bottom:1px solid var(--line);
+  }
+}
+
+@media print {
+  body {
+    background:#fff;
+  }
+
+  .topbar {
+    display:none;
+  }
+
+  .resume {
+    box-shadow:none;
+    margin:0;
+    max-width:none;
+  }
+}
+</style>
+</head>
+
+<body lang="th">
+
+<!-- LANGUAGE SWITCH -->
+
+<div class="topbar">
+  <button class="lang-btn active" id="thBtn"
+    onclick="setLanguage('th')">TH</button>
+
+  <button class="lang-btn" id="enBtn"
+    onclick="setLanguage('en')">EN</button>
+</div>
+
+<div class="resume">
+
+<!-- HEADER -->
+
+<header class="hero">
+
+  <!-- รูปต้องอยู่โฟลเดอร์เดียวกับ index.html -->
+  <img
+    class="profile"
+    id="profileImage"
+    src="./profile.jpg"
+    alt="Chulalak Sam-ang-in Profile"
+    onerror="this.style.display='none';
+    document.getElementById('fallback').style.display='flex';"
+  >
+
+  <div class="profile avatar-fallback" id="fallback">
+    CS
+  </div>
+
+  <div>
+    <h1>Chulalak Sam-ang-in</h1>
+
+    <p class="role"
+      data-th="นักศึกษาฝึกงาน / สหกิจศึกษา | วิทยาการคอมพิวเตอร์ (Hardware Design / Equipment and Automation Engineer)"
+      data-en="Computer Science Intern / Cooperative Education Student (Hardware Design / Equipment and Automation Engineer)">
+      นักศึกษาฝึกงาน / สหกิจศึกษา | วิทยาการคอมพิวเตอร์ (Hardware Design / Equipment and Automation Engineer)
+    </p>
+
+    <div class="contact">
+      <span>☎ 062-718-6344</span>
+
+      <span>
+        ✉
+        <a href="mailto:Churarak.sam@rmutto.ac.th">
+          Churarak.sam@rmutto.ac.th
+        </a>
+      </span>
+
+      <span>
+        ⌘
+        <a href="https://github.com/chulalak-sam"
+           target="_blank" rel="noopener">
+          GitHub
+        </a>
+      </span>
+
+      <span>
+        in
+        <a href="https://linkedin.com/in/chulalak"
+           target="_blank" rel="noopener">
+          LinkedIn
+        </a>
+      </span>
+    </div>
+  </div>
+</header>
+
+<div class="content">
+
+<!-- LEFT COLUMN -->
+
+<aside>
+
+<section>
+<h2 data-th="ประวัติการศึกษา" data-en="Education">
+ประวัติการศึกษา
+</h2>
+
+<div class="school">
+
+<h3
+data-th="มหาวิทยาลัยเทคโนโลยีราชมงคลตะวันออก"
+data-en="Rajamangala University of Technology Tawan-ok">
+มหาวิทยาลัยเทคโนโลยีราชมงคลตะวันออก
+</h3>
+
+<p class="muted"
+data-th="วิทยาเขตบางพระ | คณะวิทยาศาสตร์และเทคโนโลยี"
+data-en="Bangphra Campus | Faculty of Science and Technology">
+วิทยาเขตบางพระ | คณะวิทยาศาสตร์และเทคโนโลยี
+</p>
+
+<p
+data-th="วิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์"
+data-en="B.Sc. in Computer Science">
+วิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์
+</p>
+
+<p class="muted"
+data-th="คาดว่าจะสำเร็จการศึกษา: พ.ศ. 2570"
+data-en="Expected Graduation: 2027">
+คาดว่าจะสำเร็จการศึกษา: พ.ศ. 2570
+</p>
+
+<p class="muted">GPAX: 3.35</p>
+</div>
+
+<p class="muted"
+data-th="รายวิชาที่เกี่ยวข้อง"
+data-en="Relevant Coursework">
+รายวิชาที่เกี่ยวข้อง
+</p>
+
+<ul class="muted coursework-list">
+    <li data-th="พื้นฐานภาษาโปรแกรม (C/C++)" data-en="Programming Fundamentals (C/C++)">พื้นฐานภาษาโปรแกรม (C/C++)</li>
+    <li data-th="การเขียนโปรแกรมคอมพิวเตอร์ (Python)" data-en="Computer Programming (Python)">การเขียนโปรแกรมคอมพิวเตอร์ (Python)</li>
+    <li data-th="คอมพิวเตอร์กราฟิก" data-en="Computer Graphics">คอมพิวเตอร์กราฟิก</li>
+    <li data-th="ระบบฝังตัวและอินเทอร์เน็ตของสรรพสิ่ง (IoT)" data-en="Embedded Systems and Internet of Things (IoT)">ระบบฝังตัวและอินเทอร์เน็ตของสรรพสิ่ง (IoT)</li>
+    <li data-th="การพัฒนาแอปพลิเคชันสำหรับอุปกรณ์เคลื่อนที่" data-en="Mobile Application Development">การพัฒนาแอปพลิเคชันสำหรับอุปกรณ์เคลื่อนที่</li>
+    <li data-th="โครงสร้างข้อมูลและอัลกอริทึม" data-en="Data Structures and Algorithms">โครงสร้างข้อมูลและอัลกอริทึม</li>
+    <li data-th="ระบบจัดการฐานข้อมูล" data-en="Database Management Systems">ระบบจัดการฐานข้อมูล</li>
+    <li data-th="เครือข่ายคอมพิวเตอร์" data-en="Computer Networks">เครือข่ายคอมพิวเตอร์</li>
+</ul>
+</section>
+
+<section>
+<h2 data-th="ทักษะทางเทคนิค" data-en="Technical Skills">
+ทักษะทางเทคนิค
+</h2>
+
+<div class="skill-group">
+<strong data-th="ภาษาโปรแกรม"
+data-en="Programming Languages">ภาษาโปรแกรม</strong>
+<p>Python, C, Java</p>
+</div>
+
+<div class="skill-group">
+<strong data-th="เว็บและเฟรมเวิร์ก"
+data-en="Web & Frameworks">เว็บและเฟรมเวิร์ก</strong>
+<p>HTML, CSS, JavaScript, Flutter</p>
+</div>
+
+<div class="skill-group">
+<strong data-th="ฐานข้อมูลและคลาวด์"
+data-en="Databases & Cloud">ฐานข้อมูลและคลาวด์</strong>
+<p>MySQL, HiveMQ</p>
+</div>
+
+<div class="skill-group">
+<strong data-th="เครื่องมือพัฒนา"
+data-en="Developer Tools">เครื่องมือพัฒนา</strong>
+<p>Visual Studio Code</p>
+</div>
+
+<div class="skill-group">
+<strong data-th="การวิเคราะห์ข้อมูล"
+data-en="Data & Analytics">การวิเคราะห์ข้อมูล</strong>
+<p>Microsoft Excel</p>
+</div>
+</section>
+
+<section>
+<h2 data-th="ทักษะเสริมและภาษา"
+data-en="Soft Skills & Languages">
+ทักษะเสริมและภาษา
+</h2>
+
+<ul>
+<li data-th="การทำงานเป็นทีม"
+data-en="Teamwork">การทำงานเป็นทีม</li>
+
+<li data-th="การคิดวิเคราะห์และการแก้ปัญหา"
+data-en="Analytical Thinking and Problem Solving">
+การคิดวิเคราะห์และการแก้ปัญหา
+</li>
+
+<li data-th="การเรียนรู้เทคโนโลยีใหม่"
+data-en="Learning New Technologies">
+การเรียนรู้เทคโนโลยีใหม่
+</li>
+
+<li data-th="ภาษาไทย (เจ้าของภาษา)"
+data-en="Thai (Native)">
+ภาษาไทย (เจ้าของภาษา)
+</li>
+
+<li data-th="ภาษาอังกฤษ (อ่าน/พูด/เขียน ได้พอประมาณ)"
+data-en="English (Fair / Basic Reading, Speaking, and Writing)">
+ภาษาอังกฤษ (อ่าน/พูด/เขียน ได้พอประมาณ)
+</li>
+</ul>
+</section>
+
+</aside>
+
+<!-- RIGHT COLUMN -->
+
+<main>
+
+<section>
+<h2 data-th="เป้าหมายการฝึกงาน"
+data-en="Career Objective">
+เป้าหมายการฝึกงาน
+</h2>
+
+<p class="objective"
+data-th="นักศึกษาวิทยาการคอมพิวเตอร์ชั้นปีที่ 3 มหาวิทยาลัยเทคโนโลยีราชมงคลตะวันออก (วิทยาเขตบางพระ) ที่มีพื้นฐานด้านการพัฒนาเว็บแอปพลิเคชันแบบครบวงจร การออกแบบฐานข้อมูล และวิศวกรรมซอฟต์แวร์ สนใจนำความรู้ไปประยุกต์ใช้และพัฒนาทักษะจากการทำงานจริง"
+data-en="Motivated third-year Computer Science student at Rajamangala University of Technology Tawan-ok (Bangphra Campus) with a strong foundation in full-stack web application development, database design, and software engineering, seeking an opportunity to apply technical knowledge and solve real-world challenges.">
+นักศึกษาวิทยาการคอมพิวเตอร์ชั้นปีที่ 3 มหาวิทยาลัยเทคโนโลยีราชมงคลตะวันออก (วิทยาเขตบางพระ) ที่มีพื้นฐานด้านการพัฒนาเว็บแอปพลิเคชันแบบครบวงจร การออกแบบฐานข้อมูล และวิศวกรรมซอฟต์แวร์ สนใจนำความรู้ไปประยุกต์ใช้และพัฒนาทักษะจากการทำงานจริง
+</p>
+
+<div class="availability">
+
+<strong data-th="ช่วงเวลาที่พร้อมปฏิบัติงาน: "
+data-en="Availability: ">
+ช่วงเวลาที่พร้อมปฏิบัติงาน:
+</strong>
+
+<span
+data-th="3 พฤษภาคม – 3 กันยายน 2570 (สหกิจศึกษา)"
+data-en="May 3 – September 3, 2027 (Cooperative Education)">
+3 พฤษภาคม – 3 กันยายน 2570 (สหกิจศึกษา)
+</span>
+
+</div>
+</section>
+
+<section>
+
+<h2 data-th="โครงงานและผลงานทางวิชาการ"
+data-en="Academic & Personal Projects">
+โครงงานและผลงานทางวิชาการ
+</h2>
+
+<article class="project">
+
+<h3
+data-th="1. เครื่องให้อาหารและน้ำแมวอัตโนมัติ พร้อม AI ตรวจจับใบหน้าสัตว์เลี้ยง"
+data-en="1. Automated Cat Feeder and Water Dispenser with AI Pet Face Detection">
+1. เครื่องให้อาหารและน้ำแมวอัตโนมัติ พร้อม AI ตรวจจับใบหน้าสัตว์เลี้ยง
+</h3>
+
+<p class="tech">
+Corgi Dude, MicroPython, Servo Motor, Water Pump, ESP8285 (IoT)
+</p>
+
+<ul>
+
+<li
+data-th="พัฒนาเครื่องให้อาหารและน้ำแมวอัตโนมัติ ควบคุมด้วยบอร์ด Corgi Dude พร้อมโมดูลกล้อง OV2640 ใช้โมเดล AI (Computer Vision) ตรวจจับใบหน้าแมวเพื่อจ่ายอาหารเมื่อแมวเข้ามาใกล้"
+data-en="Developed an automated cat feeder and water dispenser controlled by the Corgi Dude board with an OV2640 camera module, using an AI (Computer Vision) model to detect cat faces and dispense food when a cat approaches.">
+พัฒนาเครื่องให้อาหารและน้ำแมวอัตโนมัติ ควบคุมด้วยบอร์ด Corgi Dude พร้อมโมดูลกล้อง OV2640 ใช้โมเดล AI (Computer Vision) ตรวจจับใบหน้าแมวเพื่อจ่ายอาหารเมื่อแมวเข้ามาใกล้
+</li>
+
+<li
+data-th="ออกแบบกลไกจ่ายอาหารด้วยเซอร์โวมอเตอร์และระบบปั๊มน้ำขนาดเล็ก พร้อมเซ็นเซอร์ตรวจวัดระดับอาหารและน้ำอัตโนมัติ"
+data-en="Designed mechanical food-dispensing actuation with a servo motor and a mini water pump system paired with automated food- and water-level sensors.">
+ออกแบบกลไกจ่ายอาหารด้วยเซอร์โวมอเตอร์และระบบปั๊มน้ำขนาดเล็ก พร้อมเซ็นเซอร์ตรวจวัดระดับอาหารและน้ำอัตโนมัติ
+</li>
+
+<li
+data-th="เชื่อมต่อระบบ IoT ผ่าน Wi-Fi เพื่อแจ้งเตือนสถานะการให้อาหาร ปริมาณน้ำคงเหลือ และส่งภาพถ่ายผ่าน LINE Notify พร้อมแสดงผลบนจอ IPS LCD"
+data-en="Connected the IoT system via Wi-Fi to send feeding status alerts, remaining water levels, and captured photos via LINE Notify, while displaying status on an IPS LCD screen.">
+เชื่อมต่อระบบ IoT ผ่าน Wi-Fi เพื่อแจ้งเตือนสถานะการให้อาหาร ปริมาณน้ำคงเหลือ และส่งภาพถ่ายผ่าน LINE Notify พร้อมแสดงผลบนจอ IPS LCD
+</li>
+
+</ul>
+</article>
+
+<article class="project">
+
+<h3
+data-th="2. รางวัลรองชนะเลิศ อันดับ 2 — สิ่งประดิษฐ์ประเภทที่ 5 นวัตกรรมและเทคโนโลยีเพื่อสุขภาพ (HEALTH CARE)"
+data-en="2. Second Runner-Up — Invention Category 5: Innovation and Technology for Health Care (HEALTH CARE)">
+2. รางวัลรองชนะเลิศ อันดับ 2 — สิ่งประดิษฐ์ประเภทที่ 5 นวัตกรรมและเทคโนโลยีเพื่อสุขภาพ (HEALTH CARE)
+</h3>
+
+<p class="muted"
+data-th="ระดับอาชีวศึกษาจังหวัดฉะเชิงเทรา | วิทยาลัยอาชีวศึกษาฉะเชิงเทรา"
+data-en="Chachoengsao Provincial Vocational Level | Chachoengsao Vocational College">
+ระดับอาชีวศึกษาจังหวัดฉะเชิงเทรา | วิทยาลัยอาชีวศึกษาฉะเชิงเทรา
+</p>
+
+<p class="tech">
+Arm & Leg Mechanism Control Circuits, Actuator/Motor Drive, Sensors & Safety Switches
+</p>
+
+<ul>
+
+<li
+data-th="ร่วมพัฒนาอุปกรณ์กายภาพบำบัดแขนและขา เพื่อสนับสนุนการฟื้นฟูสมรรถภาพด้านสุขภาพ ภายใต้การดูแลของครูที่ปรึกษา"
+data-en="Co-developed the Arm and Leg Physical Therapy Device to support health rehabilitation under the supervision of faculty advisors.">
+ร่วมพัฒนาอุปกรณ์กายภาพบำบัดแขนและขา เพื่อสนับสนุนการฟื้นฟูสมรรถภาพด้านสุขภาพ ภายใต้การดูแลของครูที่ปรึกษา
+</li>
+
+<li
+data-th="ต่อวงจรไฟฟ้าและเชื่อมต่ออุปกรณ์ควบคุมกับกลไกขับเคลื่อนให้ทำงานร่วมกันได้อย่างปลอดภัยและเสถียร"
+data-en="Wired electrical circuits and connected control hardware and drive mechanisms for safe, stable operation.">
+ต่อวงจรไฟฟ้าและเชื่อมต่ออุปกรณ์ควบคุมกับกลไกขับเคลื่อนให้ทำงานร่วมกันได้อย่างปลอดภัยและเสถียร
+</li>
+
+<li
+data-th="ร่วมทดสอบกับผู้ใช้งานจริงเพื่อประเมินการทำงาน ความปลอดภัย และความเหมาะสมในการฟื้นฟูสมรรถภาพ พร้อมนำผลทดสอบมาปรับปรุงอุปกรณ์"
+data-en="Conducted hands-on testing with real users to evaluate functionality, safety, and rehabilitation suitability, applying test findings to refine the device.">
+ร่วมทดสอบกับผู้ใช้งานจริงเพื่อประเมินการทำงาน ความปลอดภัย และความเหมาะสมในการฟื้นฟูสมรรถภาพ พร้อมนำผลทดสอบมาปรับปรุงอุปกรณ์
+</li>
+
+</ul>
+</article>
+
+</section>
+
+
+<!-- ACTIVITIES & CERTIFICATIONS -->
+<section>
+
+    <h2 data-th="กิจกรรมและการอบรม"
+        data-en="Activities & Certifications">
+        กิจกรรมและการอบรม
+    </h2>
+
+    <article class="project">
+        <h3 data-th="2569 | ต้อนรับมหาวิทยาลัยเทคโนโลยีราชมงคลพระนคร ศึกษาดูงานและเข้าร่วมกิจกรรมสัมมนาผู้นำนักศึกษา"
+            data-en="2026 | Welcomed Rajamangala University of Technology Phra Nakhon for a Student Leadership Study Visit and Seminar">
+            2569 | ต้อนรับมหาวิทยาลัยเทคโนโลยีราชมงคลพระนคร ศึกษาดูงานและเข้าร่วมกิจกรรมสัมมนาผู้นำนักศึกษา
+        </h3>
+        <p class="muted"
+           data-th="ห้องประชุม SC103 อาคารเฉลิมพระเกียรติ 7 รอบพระชนมพรรษา"
+           data-en="SC103 Meeting Room, 7th Cycle Birthday Anniversary Building">
+            ห้องประชุม SC103 อาคารเฉลิมพระเกียรติ 7 รอบพระชนมพรรษา
+        </p>
+        <ul>
+            <li data-th="ร่วมต้อนรับคณะศึกษาดูงานจากมหาวิทยาลัยเทคโนโลยีราชมงคลพระนคร และเข้าร่วมกิจกรรมสัมมนาผู้นำนักศึกษา"
+                data-en="Welcomed a delegation from Rajamangala University of Technology Phra Nakhon and participated in a student leadership seminar.">
+                ร่วมต้อนรับคณะศึกษาดูงานจากมหาวิทยาลัยเทคโนโลยีราชมงคลพระนคร และเข้าร่วมกิจกรรมสัมมนาผู้นำนักศึกษา
+            </li>
+            <li data-th="แลกเปลี่ยนแนวปฏิบัติที่ดีในการดำเนินงานด้านกิจการนักศึกษาและการบริหารจัดการสโมสรนักศึกษา"
+                data-en="Exchanged good practices in student affairs operations and student club management.">
+                แลกเปลี่ยนแนวปฏิบัติที่ดีในการดำเนินงานด้านกิจการนักศึกษาและการบริหารจัดการสโมสรนักศึกษา
+            </li>
+        </ul>
+    </article>
+
+    <article class="project">
+        <h3 data-th="2569 | เข้าร่วมโครงการสัมมนาเชิงปฏิบัติการสภานักศึกษา 9R"
+            data-en="2026 | Participated in the 9R Student Council Workshop and Seminar">
+            2569 | เข้าร่วมโครงการสัมมนาเชิงปฏิบัติการสภานักศึกษา 9R
+        </h3>
+        <p class="muted"
+           data-th="เดอะไพน์ รีสอร์ท และสวนธรรมศรีปทุม ตำบลท้ายเกาะ อำเภอสามโคก จังหวัดปทุมธานี"
+           data-en="The Pine Resort and Suan Tham Sripathum, Thai Ko Subdistrict, Sam Khok District, Pathum Thani Province">
+            เดอะไพน์ รีสอร์ท และสวนธรรมศรีปทุม ตำบลท้ายเกาะ อำเภอสามโคก จังหวัดปทุมธานี
+        </p>
+        <ul>
+            <li data-th="เข้าร่วมโครงการสัมมนาเชิงปฏิบัติการสภานักศึกษา 9R เพื่อแลกเปลี่ยนเรียนรู้และพัฒนาศักยภาพในการดำเนินงานด้านกิจการนักศึกษา"
+                data-en="Participated in the 9R Student Council workshop to exchange knowledge and develop capabilities in student affairs operations.">
+                เข้าร่วมโครงการสัมมนาเชิงปฏิบัติการสภานักศึกษา 9R เพื่อแลกเปลี่ยนเรียนรู้และพัฒนาศักยภาพในการดำเนินงานด้านกิจการนักศึกษา
+            </li>
+        </ul>
+    </article>
+
+    <article class="project">
+        <h3 data-th="2569 | โครงการอบรมสัมมนาเชิงปฏิบัติการเพื่อพัฒนาศักยภาพผู้นำนักศึกษา ประจำปีการศึกษา 2569"
+            data-en="2026 | Student Leadership Development Workshop and Seminar, Academic Year 2026">
+            2569 | โครงการอบรมสัมมนาเชิงปฏิบัติการเพื่อพัฒนาศักยภาพผู้นำนักศึกษา ประจำปีการศึกษา 2569
+        </h3>
+        <p class="muted"
+           data-th="ตำนานป่ารีสอร์ท จังหวัดระยอง"
+           data-en="Tamnarn Pa Resort, Rayong Province">
+            ตำนานป่ารีสอร์ท จังหวัดระยอง
+        </p>
+        <ul>
+            <li data-th="เข้าร่วมกิจกรรมอบรมและสัมมนาเชิงปฏิบัติการเพื่อพัฒนาศักยภาพผู้นำนักศึกษา"
+                data-en="Participated in a workshop and seminar to develop student leadership capabilities.">
+                เข้าร่วมกิจกรรมอบรมและสัมมนาเชิงปฏิบัติการเพื่อพัฒนาศักยภาพผู้นำนักศึกษา
+            </li>
+        </ul>
+    </article>
+
+    <article class="project">
+        <h3 data-th="2569 | นายกคณะวิทยาศาสตร์และเทคโนโลยี และกรรมการองค์การมหาวิทยาลัยเทคโนโลยีราชมงคลตะวันออก"
+            data-en="2026 | President of the Faculty of Science and Technology and Committee Member of Rajamangala University of Technology Tawan-ok Student Organization">
+            2569 | นายกคณะวิทยาศาสตร์และเทคโนโลยี และกรรมการองค์การมหาวิทยาลัยเทคโนโลยีราชมงคลตะวันออก
+        </h3>
+        <ul>
+            <li data-th="ได้รับแต่งตั้งให้ดำรงตำแหน่งนายกคณะวิทยาศาสตร์และเทคโนโลยี และกรรมการองค์การมหาวิทยาลัยเทคโนโลยีราชมงคลตะวันออก"
+                data-en="Appointed as President of the Faculty of Science and Technology and a committee member of the Rajamangala University of Technology Tawan-ok Student Organization.">
+                ได้รับแต่งตั้งให้ดำรงตำแหน่งนายกคณะวิทยาศาสตร์และเทคโนโลยี และกรรมการองค์การมหาวิทยาลัยเทคโนโลยีราชมงคลตะวันออก
+            </li>
+        </ul>
+    </article>
+
+    <article class="project">
+        <h3 data-th="2568 | ได้รับคัดเลือกเป็นทีมเข้าร่วมการอบรมพัฒนาศักยภาพเด็กและเยาวชนผลิตสื่อสร้างเสน่ห์ไทย"
+            data-en="2025 | Selected as a Team Member for the Youth Development Workshop on Creating Thai Cultural Media">
+            2568 | ได้รับคัดเลือกเป็นทีมเข้าร่วมการอบรมพัฒนาศักยภาพเด็กและเยาวชนผลิตสื่อสร้างเสน่ห์ไทย
+        </h3>
+        <p class="muted"
+           data-th="กิจกรรมประกวดสื่อสร้างเสน่ห์ไทย สำนักงานวัฒนธรรมจังหวัดชลบุรี"
+           data-en="Thai Cultural Media Contest, Chonburi Provincial Cultural Office">
+            กิจกรรมประกวดสื่อสร้างเสน่ห์ไทย สำนักงานวัฒนธรรมจังหวัดชลบุรี
+        </p>
+        <ul>
+            <li data-th="ได้รับคัดเลือกเป็นทีมเข้าร่วมการอบรมพัฒนาศักยภาพเด็กและเยาวชนด้านการผลิตสื่อสร้างสรรค์"
+                data-en="Selected as a team member to participate in a youth development workshop on creative media production.">
+                ได้รับคัดเลือกเป็นทีมเข้าร่วมการอบรมพัฒนาศักยภาพเด็กและเยาวชนด้านการผลิตสื่อสร้างสรรค์
+            </li>
+        </ul>
+    </article>
+
+    <article class="project">
+        <h3 data-th="2568 | กรรมการสภานักศึกษา"
+            data-en="2025 | Student Council Committee Member">
+            2568 | กรรมการสภานักศึกษา
+        </h3>
+        <ul>
+            <li data-th="ได้รับแต่งตั้งให้ดำรงตำแหน่งกรรมการสภานักศึกษา"
+                data-en="Appointed as a Student Council Committee Member.">
+                ได้รับแต่งตั้งให้ดำรงตำแหน่งกรรมการสภานักศึกษา
+            </li>
+        </ul>
+    </article>
+
+</section>
+
+</main>
+</div>
+
+<div class="footer">
+© 2026 Chulalak Sam-ang-in · Online Resume
+</div>
+
+</div>
+
+<!-- LANGUAGE SCRIPT -->
+
+<script>
+function setLanguage(language) {
+
+  document.documentElement.lang = language;
+  document.body.lang = language;
+
+  document.querySelectorAll("[data-th][data-en]")
+    .forEach(element => {
+      element.textContent = element.dataset[language];
+    });
+
+  document.getElementById("thBtn")
+    .classList.toggle("active", language === "th");
+
+  document.getElementById("enBtn")
+    .classList.toggle("active", language === "en");
+
+  document.title = language === "th"
+    ? "จุฬาลักษณ์ สำอางค์อินทร์ | Online Resume"
+    : "Chulalak Sam-ang-in | Online Resume";
+}
+</script>
+
+</body>
+</html>
